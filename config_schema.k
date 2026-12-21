@@ -2,10 +2,10 @@ namespace config_schema;
 import std;
 struct Entry { key: u8[..127] = "", value: u8[..1023] = "", layer: i64 = 0, line: i64 = 0 }
 struct Problem { key: u8[..127] = "", line: i64 = 0, layer: i64 = 0 }
-fn problem(err: Problem&, key: const u8[:], line: i64, layer: i64, code: i64) -> i64 {
+inline fn problem(err: Problem&, key: const u8[:], line: i64, layer: i64, code: i64) -> i64 {
     err.key = key[0..(if key.len > 127 { 127 } else { key.len })]; err.line = line; err.layer = layer; return code;
 }
-fn valid_key(key: const u8[:]) -> bool {
+inline fn valid_key(key: const u8[:]) -> bool {
     if key.len == 0 || key.len > 127 { return false; }
     var first = true; for c in key {
         if c == 46 { if first { return false; } first = true; continue; }
@@ -13,7 +13,7 @@ fn valid_key(key: const u8[:]) -> bool {
     }
     return !first;
 }
-fn lookup(rows: const Entry[:], key: const u8[:]) -> i64 {
+inline fn lookup(rows: const Entry[:], key: const u8[:]) -> i64 {
     for i in rows.len { if rows[i].key[..] == key { return i; } } return -1;
 }
 fn check_rows(rows: const Entry[:], err: Problem&) -> i64 {
@@ -23,7 +23,7 @@ fn check_rows(rows: const Entry[:], err: Problem&) -> i64 {
     } return 0;
 }
 struct Rule { key: u8[..127], kind: u8[..16], required: bool = false, min: i64 = 0, max: i64 = 1023, line: i64 = 0 }
-fn schema_diagnostic(rc: i64) -> const u8[:] { if rc == 0 { return "ok"; } if rc == 1 { return "invalid entry"; } if rc == 2 { return "duplicate key"; } if rc == 3 { return "invalid declaration"; } if rc == 4 { return "unknown field"; } if rc == 5 { return "missing field"; } return "constraint failed"; }
+inline fn schema_diagnostic(rc: i64) -> const u8[:] { if rc == 0 { return "ok"; } if rc == 1 { return "invalid entry"; } if rc == 2 { return "duplicate key"; } if rc == 3 { return "invalid declaration"; } if rc == 4 { return "unknown field"; } if rc == 5 { return "missing field"; } return "constraint failed"; }
 fn validate_config(rows: const Entry[:], rules: const Rule[:], strict: bool, err: Problem&) -> i64 {
     let rc = check_rows(rows, err); if rc != 0 { return rc; }
     for i in rules.len {
