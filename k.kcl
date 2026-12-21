@@ -1,6 +1,6 @@
 package {
     name = "config_schema"
-    version = "0.2.2"
+    version = "0.3.0"
     license = "MIT"
     edition = "2026"
     description = "K0207 K 配置约束 (数据格式与安全 / 配置与参数)"

@@ -2,6 +2,14 @@
 
 All notable changes to `k-config-schema` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `find_rule`, `count_required`, `check_value`, and `is_valid` to `config_schema`.
+
+### Changed
+- Inlined hot-path helpers and avoided redundant struct copies in `validate_config` and `check_rows`.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

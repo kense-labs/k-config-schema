@@ -3,8 +3,12 @@
 建议导入名为 `config_schema`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-validate_config(input, options) -> Result
-schema_diagnostic(error) -> Diagnostic
+find_rule(rules, key) -> i64
+count_required(rules) -> i64
+check_value(rule, value) -> bool
+validate_config(rows, rules, strict, err) -> i64
+is_valid(rows, rules, strict) -> bool
+schema_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |
